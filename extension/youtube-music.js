@@ -3,7 +3,8 @@ const LOGO = 'https://cdn.rcd.gg/PreMiD/websites/Y/YouTube%20Music/assets/logo.p
 const PAUSE = 'https://raw.githubusercontent.com/GermanBartoli/Discord-Rich-Presence/main/docs/icono-pausa.png'
 const DEFAULTS = { privacyMode: false, showCover: true, showTimestamps: true,
   hidePaused: false, showBrowsing: true, showButtons: true, links: true, statusDisplay: 'name' }
-let settings = { ...DEFAULTS }
+let settings = null
+let revisionAjustes = 0
 let video = null
 let observed = null
 let updateTimer = null
@@ -113,6 +114,7 @@ function getActivity() {
 }
 
 function update() {
+  if (!settings) return
   const current = document.querySelector('.video-stream')
   if (current !== video) {
     for (const event of ['loadedmetadata', 'playing', 'pause', 'seeked']) {
@@ -150,11 +152,25 @@ const observer = new MutationObserver(() => {
 chrome.runtime.onMessage.addListener(message => {
   if (message.kind === 'refresh') { lastPayload = ''; update() }
 })
-update()
-setInterval(update, 5000)
-chrome.storage.local.get(DEFAULTS).then(saved => { settings = saved; lastPayload = ''; update() })
-chrome.storage.onChanged.addListener(changes => {
-  if (Object.keys(changes).some(key => key in DEFAULTS)) {
-    chrome.storage.local.get(DEFAULTS).then(saved => { settings = saved; lastPayload = ''; update() })
+async function cargarAjustes() {
+  const revision = ++revisionAjustes
+  settings = null
+  try {
+    const guardados = await chrome.storage.local.get(DEFAULTS)
+    if (revision !== revisionAjustes) return
+    settings = guardados
+    lastPayload = ''
+    update()
+  } catch {
+    if (revision === revisionAjustes && lastPayload) {
+      lastPayload = ''
+      chrome.runtime.sendMessage({ kind: 'activity', activity: null }).catch(() => {})
+    }
   }
+}
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && Object.keys(changes).some(key => key in DEFAULTS)) cargarAjustes()
 })
+setInterval(update, 5000)
+cargarAjustes()

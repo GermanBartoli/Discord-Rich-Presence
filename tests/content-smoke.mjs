@@ -14,7 +14,8 @@ const elements = {
   '#song-image img': { src: 'https://yt3.googleusercontent.com/example=w120-h120' },
   '#left-controls > span': { textContent: '0:30 / 3:00' },
 }
-let onChanged
+let cambiarAjustes, refrescar, actualizar
+const onChanged = cambios => cambiarAjustes(cambios, 'local')
 const context = {
   document: {
     querySelector: selector => selector.split(', ').map(part => elements[part]).find(Boolean) || null,
@@ -23,16 +24,27 @@ const context = {
   location: { href: 'https://music.youtube.com/watch?v=abc12345', pathname: '/watch' },
   navigator: { mediaSession: undefined },
   chrome: {
-    runtime: { sendMessage: message => { sent.push(message); return Promise.resolve() }, onMessage: { addListener() {} } },
+    runtime: { sendMessage: message => { sent.push(message); return Promise.resolve() }, onMessage: { addListener(fn) { refrescar = fn } } },
     storage: { local: { get: async defaults => ({ ...defaults, ...settings }) },
-      onChanged: { addListener: listener => { onChanged = listener } } },
+      onChanged: { addListener: listener => { cambiarAjustes = listener } } },
   },
   MutationObserver: class { observe() {} disconnect() {} },
-  setInterval: () => 1,
+  setInterval: fn => { actualizar = fn; return 1 },
   setTimeout, clearTimeout, URL, Date,
 }
 
+settings.privacyMode = true
 vm.runInNewContext(readFileSync('extension/youtube-music.js', 'utf8'), context)
+refrescar({ kind: 'refresh' })
+actualizar()
+assert.equal(sent.length, 0)
+await new Promise(resolve => setImmediate(resolve))
+assert.equal(sent.length, 1)
+assert.equal(sent[0].activity.details, 'Escuchando una canción')
+sent.length = 0
+settings.privacyMode = false
+onChanged({ privacyMode: {} })
+await new Promise(resolve => setImmediate(resolve))
 assert.equal(sent[0].activity.details, 'Canción nueva')
 assert.equal(sent[0].activity.state, 'Artista')
 assert.equal(sent[0].activity.status_display_type, 0)
