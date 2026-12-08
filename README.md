@@ -1,11 +1,24 @@
-# YouTube Music · Discord Rich Presence
+<p align="center"><img src="extension/icon-128.png" alt="YouTube Music · Discord Rich Presence" width="104" /></p>
 
-**Mostrá lo que escuchás en YouTube Music en Discord de escritorio mediante una extensión de Chrome y un conector local.**
+<h1 align="center">YouTube Music · Discord Rich Presence</h1>
 
-[![Repositorio](https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github)](https://github.com/GermanBartoli/Discord-Rich-Presence)
-[![Verificaciones](https://github.com/GermanBartoli/Discord-Rich-Presence/actions/workflows/validar.yml/badge.svg)](https://github.com/GermanBartoli/Discord-Rich-Presence/actions/workflows/validar.yml)
+<p align="center"><strong>Mostrá lo que escuchás en YouTube Music en Discord de escritorio mediante una extensión de Chrome y un conector local.</strong></p>
 
-[Descargas](https://github.com/GermanBartoli/Discord-Rich-Presence/releases) · [Empezar](#primeros-pasos) · [Mapa del repositorio](#mapa-del-repositorio) · [Autoría](#autoría-de-esta-documentación)
+<p align="center">
+  <a href="https://github.com/GermanBartoli/Discord-Rich-Presence/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/Discord-Rich-Presence?label=versión&amp;style=flat-square&amp;color=5947aa" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Proyecto-Chrome-5947aa?style=flat-square" alt="Proyecto · Chrome" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Conector%20de%20Windows-5947aa?style=flat-square" alt="Función · Conector de Windows" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Presencia%20en%20Discord-5947aa?style=flat-square" alt="Función · Presencia en Discord" />
+  <a href="https://github.com/GermanBartoli/Discord-Rich-Presence"><img src="https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github" alt="Repositorio" /></a>
+  <a href="https://github.com/GermanBartoli/Discord-Rich-Presence/actions/workflows/validar.yml"><img src="https://github.com/GermanBartoli/Discord-Rich-Presence/actions/workflows/validar.yml/badge.svg" alt="Verificaciones" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/GermanBartoli/Discord-Rich-Presence/releases">Descargas</a> ·
+  <a href="#primeros-pasos">Empezar</a> ·
+  <a href="#mapa-del-repositorio">Mapa del repositorio</a> ·
+  <a href="#autoría-de-esta-documentación">Autoría</a>
+</p>
 
 ![Guía visual: YouTube Music · Discord Rich Presence](docs/readme/guia.svg)
 
