@@ -5,7 +5,7 @@
 <p align="center"><strong>Mostrá lo que escuchás en YouTube Music en Discord de escritorio mediante una extensión de Chrome y un conector local.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/GermanBartoli/Discord-Rich-Presence/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/Discord-Rich-Presence?label=versión&amp;style=flat-square&amp;color=5947aa" alt="Última versión publicada" /></a>
+  <a href="https://github.com/GermanBartoli/Discord-Rich-Presence/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/Discord-Rich-Presence?label=versi%C3%B3n&amp;style=flat-square&amp;color=5947aa" alt="Última versión publicada" /></a>
   <img src="https://img.shields.io/badge/Proyecto-Chrome-5947aa?style=flat-square" alt="Proyecto · Chrome" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Conector%20de%20Windows-5947aa?style=flat-square" alt="Función · Conector de Windows" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Presencia%20en%20Discord-5947aa?style=flat-square" alt="Función · Presencia en Discord" />
