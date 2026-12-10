@@ -4,10 +4,10 @@ jobs:
   validar:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: '26.15.0'
       - name: Revisar JavaScript
         shell: pwsh
         run: |
@@ -15,6 +15,9 @@ jobs:
           node --check extension/youtube-music.js
           node --check extension/popup.js
           node --check native/host.mjs
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.x'
       - name: Compilar conector
         run: dotnet publish native/launcher/Launcher.csproj -c Release -o native/launcher/publish
       - name: Probar lectura de YouTube Music
