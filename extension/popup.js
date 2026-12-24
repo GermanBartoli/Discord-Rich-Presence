@@ -6,7 +6,8 @@ const defaults = { privacyMode: false, showCover: true, showTimestamps: true,
 async function refresh() {
   const state = await chrome.runtime.sendMessage({ kind: 'status' })
   enabled.checked = state.enabled
-  status.textContent = !state.enabled ? 'Actividad desactivada' : state.error || (state.connected ? 'Conectado a Discord' : 'Esperando a Discord de escritorio')
+  const message = !state.enabled ? 'Actividad desactivada' : state.error || (state.connected ? 'Conectado a Discord' : 'Esperando a Discord de escritorio')
+  if (status.textContent !== message) status.textContent = message
 }
 
 enabled.addEventListener('change', async () => {
@@ -15,6 +16,10 @@ enabled.addEventListener('change', async () => {
 })
 
 refresh()
+// La conexión puede completarse después de abrir la ventana.
+setInterval(() => {
+  if (!document.hidden && enabled.checked) refresh()
+}, 1500)
 
 chrome.storage.local.get(defaults).then(settings => {
   for (const input of document.querySelectorAll('[data-setting]')) {
