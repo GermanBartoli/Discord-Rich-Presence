@@ -12,6 +12,7 @@ test("Los cambios de pista, la desconexión y la recarga se procesan sin contact
     observar,
     refrescar,
     intervalo,
+    privacidad = false,
     fallar = false;
   const video = {
     duration: 120,
@@ -50,7 +51,7 @@ test("Los cambios de pista, la desconexión y la recarga se procesan sin contact
         local: {
           get: async (d) => {
             if (fallar) throw Error("No disponible");
-            return d;
+            return { ...d, privacyMode: privacidad };
           },
         },
       },
@@ -90,6 +91,17 @@ test("Los cambios de pista, la desconexión y la recarga se procesan sin contact
   assert.equal(mensajes.at(-1).details, "Segunda");
   refrescar({ kind: "refresh" });
   assert.equal(mensajes.at(-1).details, "Segunda");
+  delete elementos["#song-image img"];
+  video.currentTime = NaN;
+  refrescar({ kind: "refresh" });
+  assert.equal(mensajes.at(-1).timestamps.end - mensajes.at(-1).timestamps.start, 120);
+  delete elementos["#left-controls > span"];
+  refrescar({ kind: "refresh" });
+  assert.equal(mensajes.at(-1).timestamps, undefined);
+  privacidad = true;
+  cambiar({ privacyMode: {} }, "local");
+  await new Promise((r) => setImmediate(r));
+  assert.equal(mensajes.at(-1).details, "Escuchando una canción");
   delete elementos[".video-stream"];
   for (const ruta of [
     "/",
