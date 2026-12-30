@@ -4,3 +4,4 @@ native/launcher/obj/
 native/launcher/publish/
 *.zip
 .DS_Store
+/coverage/
